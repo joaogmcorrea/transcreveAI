@@ -22,9 +22,14 @@ App nativo para macOS (Swift + SwiftUI) que vive na **barra de menus**. O usuár
 
 ---
 
-## Status Atual (18/11/2026)
+## Status Atual (08/12/2026)
 
 > **Agentes de IA:** Atualizem esta seção a cada nova fase completada, versão lançada ou marco importante atingido. Adicionem a nova fase no topo e movam as anteriores para baixo.
+
+### Fase: v0.5.1 — Abrir ao arrastar só perto da barra de menus (08/12/2026)
+- **Pedido do owner** *(07/12/2026)*: o painel abria em qualquer arraste de áudio. Agora só abre quando o áudio chega a 120 pt do alto da tela (receita do Moodbox). README e GIF do Dock atualizados. **Sem teste à mão.**
+- **Release publicada no GitHub** (v0.5.1, 08/12/2026): os apps na v0.5.0 e anteriores recebem o aviso do Sparkle.
+- O site ainda abre o painel imitado no começo de qualquer arraste de áudio.
 
 ### Fase: v0.5.0 — Texto ao vivo, botão direito do Finder e fila (18/11/2026)
 - **Número 0.5.0** *(18/11/2026, escolha do owner)*: os marcos seguintes do ROADMAP andaram uma casa (trecho clicável e exportação no painel na v0.6, Whisper na v0.7, notificação na v0.8, anel na v0.9).
@@ -53,7 +58,7 @@ App nativo para macOS (Swift + SwiftUI) que vive na **barra de menus**. O usuár
 ### Fase: v0.3.0 — Esqueleto do app de menu bar, primeira release (10/11/2026)
 - **App em `files/`**: ícone na barra de menus (`NSStatusItem`) e painel sem borda embaixo dele (`NSPanel` + SwiftUI), como no mockup. Aceita áudio solto no painel, no ícone da barra ou por "Abrir com". Tem os menus de modelo e de idioma, e o "…" com Copiar ao terminar, Abrir ao iniciar o Mac, Procurar atualizações, Ajustes e Sair. Ainda não transcreve (v0.4).
 - **Atualizações pelo Sparkle 2**, com a mesma lógica do Cutline: `_dev/distribuir.sh`, chave EdDSA em `_privado/` e um `appcast-<versão>.xml` por versão. O pipeline foi testado localmente (DMG assinado e assinatura conferida). **Primeira release publicada no GitHub** (v0.3.0, 10/11/2026), com assinatura ad-hoc: na primeira abertura é preciso usar "Abrir Mesmo Assim".
-- **Abrir ao arrastar** *(10/11/2026)*: o painel abre sozinho quando um áudio começa a ser arrastado em qualquer app e fecha se o arquivo for solto em outro lugar (opção no menu "…"). **Botão direito no ícone:** Procurar atualizações…, Abrir ao iniciar o Mac e Sair.
+- **Abrir ao arrastar** *(10/11/2026)*: o painel abre sozinho quando um áudio arrastado em qualquer app chega perto da barra de menus (a 120 pt do alto da tela, desde 07/12/2026; antes abria no começo de qualquer arraste) e fecha se o arquivo for solto em outro lugar (opção no menu "…"). **Botão direito no ícone:** Procurar atualizações…, Abrir ao iniciar o Mac e Sair.
 - **Bug corrigido** *(10/11/2026)*: o painel fechava logo depois do clique no ícone (no macOS 26+, o clique também chega ao monitor global).
 - **Testado pelo owner** *(10/11/2026)*: clique no ícone, abrir ao arrastar e soltar no painel. Soltar direto no ícone da barra foi testado depois, na v0.4.0 *(10/11/2026)*.
 

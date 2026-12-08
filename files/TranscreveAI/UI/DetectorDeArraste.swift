@@ -18,6 +18,10 @@ private let registro = Logger(subsystem: "io.github.joaogmcorrea.transcreveai", 
 ///    Só para Dock e Finder, para nunca entrar na frente de um arraste comum noutro app (pincel do
 ///    Photoshop, seleção de texto).
 ///
+/// **Só perto da barra de menus** *(pedido do owner, 07/12/2026)*: percebido o áudio, o aviso `aoComecar` só
+/// sai quando o ponteiro chega a `alcanceDoTopo` do alto da tela, como o Moodbox faz com o Moody. Antes, todo
+/// arraste de áudio abria o painel, mesmo quem só estava mudando o arquivo de pasta.
+///
 /// Limite: arquivos "prometidos" (anexo arrastado do Mail, alguns itens de navegador) não chegam como
 /// arquivo de verdade, então não abrem o painel.
 final class DetectorDeArraste {
@@ -26,6 +30,8 @@ final class DetectorDeArraste {
 
     /// Donos de janela em que um clique pode virar arraste de arquivo pela área própria (Dock) ou não.
     private static let origensComApanhador: Set<String> = ["Dock", "Finder"]
+    /// Distância do alto da tela (com a barra de menus, de 24 a 37 pt) em que o painel abre.
+    static let alcanceDoTopo: CGFloat = 120
 
     private var monitor: Any?
     private var vigia: Timer?
@@ -37,6 +43,8 @@ final class DetectorDeArraste {
     private var pontoDoClique: NSPoint = .zero
     private var origemDoClique: String?
     private var decidido = false
+    /// Este arraste leva um áudio: falta o ponteiro chegar perto da barra de menus.
+    private var audioNoArraste = false
     private var emAndamento = false
 
     private var botaoPressionado: Bool { NSEvent.pressedMouseButtons & 1 != 0 }
@@ -73,6 +81,7 @@ final class DetectorDeArraste {
         pontoDoClique = NSEvent.mouseLocation
         origemDoClique = origem
         decidido = false
+        audioNoArraste = false
         emAndamento = false
         iniciarConferencia()
     }
@@ -93,20 +102,37 @@ final class DetectorDeArraste {
             botaoSubiu()
             return
         }
-        guard !decidido else { return }
-        conferirAreaComum()
-        if !decidido, !apanhador.armado, let origem = origemDoClique, Self.origensComApanhador.contains(origem) {
-            let agora = NSEvent.mouseLocation
-            if hypot(agora.x - pontoDoClique.x, agora.y - pontoDoClique.y) > 6 {
-                registro.debug("arraste começou sobre \(origem, privacy: .public); arma o apanhador")
-                apanhador.armar()
+        if !decidido {
+            conferirAreaComum()
+            if !decidido, !apanhador.armado, let origem = origemDoClique, Self.origensComApanhador.contains(origem) {
+                let agora = NSEvent.mouseLocation
+                if hypot(agora.x - pontoDoClique.x, agora.y - pontoDoClique.y) > 6 {
+                    registro.debug("arraste começou sobre \(origem, privacy: .public); arma o apanhador")
+                    apanhador.armar()
+                }
             }
         }
+        conferirProximidade()
+    }
+
+    /// Com um áudio no arraste, avisa quando o ponteiro chega perto da barra de menus.
+    private func conferirProximidade() {
+        guard audioNoArraste, !emAndamento, Self.pertoDaBarra(NSEvent.mouseLocation) else { return }
+        registro.debug("áudio perto da barra de menus; abre o painel")
+        emAndamento = true
+        aoComecar?()
+    }
+
+    /// O ponteiro está a `alcanceDoTopo` do alto da tela em que está (cada tela tem a sua barra de menus).
+    static func pertoDaBarra(_ ponto: NSPoint) -> Bool {
+        guard let tela = NSScreen.screens.first(where: { NSMouseInRect(ponto, $0.frame, false) }) else { return false }
+        return tela.frame.maxY - ponto.y <= alcanceDoTopo
     }
 
     private func botaoSubiu() {
         apanhador.desarmar()
         decidido = false
+        audioNoArraste = false
         origemDoClique = nil
         contagemEmRepouso = NSPasteboard(name: .drag).changeCount
         if emAndamento {
@@ -121,7 +147,7 @@ final class DetectorDeArraste {
         let quadro = NSPasteboard(name: .drag)
         guard quadro.changeCount != contagemEmRepouso else { return }
         if Self.arquivos(em: quadro).contains(where: FormatosAudio.aceita) {
-            registro.debug("áudio na área de arraste comum; abre o painel")
+            registro.debug("áudio na área de arraste comum")
             percebido()
         }
     }
@@ -140,8 +166,8 @@ final class DetectorDeArraste {
     private func percebido() {
         guard !decidido else { return }
         decidido = true
-        emAndamento = true
-        aoComecar?()
+        audioNoArraste = true
+        conferirProximidade()
     }
 
     // MARK: Utilidades

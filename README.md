@@ -24,13 +24,13 @@ There are five ways to hand it an audio file:
 
 - **Click the menu bar icon** and drop the file on the panel, or click the drop area to pick a file.
 - **Drop it right on the menu bar icon.**
-- **Start dragging** an audio file in Finder, on the Desktop or from a Dock stack. The panel opens by itself and closes again if you drop the file somewhere else.
+- **Drag an audio file toward the menu bar** from Finder, the Desktop or a Dock stack. The panel opens by itself once the file gets near the top of the screen, and closes again if you drop the file somewhere else.
 - **Open With › TranscreveAI** in Finder.
 - **Right-click** audio or video files in Finder › **Transcribe with TranscreveAI** › **Copy text** or **Export as .txt**. It runs in the background without opening the panel: the menu bar icon shows the progress and a check mark, and the `.txt` lands next to the audio file.
 
 The text shows up while the rest is still being transcribed (the first paragraph in about 0.1 s), so you can start reading right away. Drop or pick several files and they're transcribed one after another.
 
-![Dragging an audio file from a Dock stack opens the panel by itself](_dev/gifs/dock.gif)
+![Dragging an audio file from a Dock stack up to the menu bar opens the panel by itself](_dev/gifs/dock.gif)
 
 You can close the panel while it works. The icon shows the progress, plays a sound when it's done, and keeps a red dot until you look at the result. The text is already on the clipboard ("Copy When Done", on by default).
 

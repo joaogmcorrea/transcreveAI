@@ -28,6 +28,14 @@
 
 ---
 
+## [0.5.1] - 08/12/2026
+
+### Alterado
+- Abrir ao arrastar (pedido do owner, 07/12/2026): o painel só abre quando o áudio arrastado chega perto da barra de menus (a 120 pt do alto da tela), como o cartão do Moodbox perto do Moody. Antes abria no começo de qualquer arraste de áudio, até de quem só estava mudando o arquivo de pasta. Sem teste à mão.
+- README e GIF do Dock mostram o arquivo subindo até a barra antes de o painel abrir.
+
+---
+
 ## [0.5.0] - 18/11/2026
 
 ### Adicionado

@@ -45,8 +45,23 @@ TEMPLATE PARA NOVAS SESSÕES (COPIE ESTE BLOCO E COLOQUE NO TOPO)
 ---
 -->
 
+## Sessão 9 — 07–08/12/2026 (Abrir ao arrastar só perto da barra de menus, v0.5.1)
+
+### Objetivo
+- Pedido do owner: "o pop-up só apareça quando eu arrastar e eu estiver mais próximo do meu top bar, porque hoje qualquer coisa que eu arrasto ele já aciona".
+
+### Decisões Tomadas
+- Receita do Moodbox (`AppDelegate.watchDragProximity`: o cartão só abre a 140 pt do Moody): o `DetectorDeArraste` continua percebendo o áudio no começo do arraste, mas só chama `aoComecar` quando o ponteiro chega a **120 pt do alto da tela** em que está (`alcanceDoTopo`; a barra de menus tem de 24 a 37 pt). Vale a largura toda da tela, não só a volta do ícone: o painel abre embaixo do ícone de qualquer jeito.
+- Nada mudou no fechar: aberto pelo arraste, o painel fecha 0,5 s depois de soltar se o áudio não veio para ele nem para o ícone. O apanhador do Dock/Finder também ficou igual.
+- O site (`_site/index.html`) ainda abre o painel imitado no começo de qualquer arraste de áudio.
+- **Versão 0.5.1** (PATCH: mudança de comportamento, sem recurso novo), publicada a pedido do owner 20 dias depois da v0.5.0. O GIF do Dock agora leva o arquivo até logo abaixo do ícone (`pertoDaBarra`) antes de o painel abrir; o `gerar.sh dock` também refaz os outros GIFs a partir dos quadros antigos em cache, mas eles saíram idênticos.
+
+### Arquivos Modificados/Criados
+- `files/TranscreveAI/UI/DetectorDeArraste.swift`, `_dev/gifs/animacoes.swift`, `_dev/gifs/dock.gif`, `README.md`, `_dev/dist/notas-0.5.1.md` e `novidades-0.5.1.*.md` (novos).
+
+---
+
 ## Sessão 8 — 18/11/2026 (Site imitando a v0.5.0)
-⚠️ RASCUNHO — revisar ao final da sessão ou no início da próxima
 
 ### Objetivo
 - Atualizar o site (`_site/index.html`) para imitar a v0.5.0: texto ao vivo, botão direito do Finder, fila e a linha do Finder nos Ajustes, nos três idiomas.

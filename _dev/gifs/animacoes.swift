@@ -801,9 +801,13 @@ func soltar(_ t: Double) {
 
 // MARK: - 2. Arrastar da pilha do Dock
 
+/// Logo abaixo do ícone: o ponto do arraste em que o painel abre sozinho.
+let pertoDaBarra = CGPoint(x: 606, y: 52)
+
 func arrastarDoDock(_ t: Double) {
     mesa()
-    let abertura = fase(t, 2.95, 3.2)
+    // O painel só abre quando o áudio chega perto da barra de menus (desde a v0.5.1).
+    let abertura = fase(t, 3.6, 3.85)
     barraDeMenus(EstadoDoIcone(destaque: 0))
     dock()
     let leque1 = fase(t, 1.3, 2.0) * (1 - fase(t, 3.0, 3.35))
@@ -828,7 +832,8 @@ func arrastarDoDock(_ t: Double) {
     let p = ponto([
         Trecho(t0: 0.4, t1: 1.2, a: CGPoint(x: 420, y: 300), b: centroDaPilha, c: CGPoint(x: 470, y: 420)),
         Trecho(t0: 2.0, t1: 2.5, a: centroDaPilha, b: item, c: CGPoint(x: 540, y: 400)),
-        Trecho(t0: 2.75, t1: 4.55, a: item, b: pontoDeSoltar, c: CGPoint(x: 700, y: 300)),
+        Trecho(t0: 2.75, t1: 3.75, a: item, b: pertoDaBarra, c: CGPoint(x: 700, y: 260)),
+        Trecho(t0: 3.85, t1: 4.55, a: pertoDaBarra, b: pontoDeSoltar, c: CGPoint(x: 640, y: 110)),
         Trecho(t0: 4.85, t1: 5.7, a: pontoDeSoltar, b: CGPoint(x: 330, y: 330), c: CGPoint(x: 420, y: 260)),
     ], inicio: CGPoint(x: 420, y: 300), t)
     if t > 2.75, t < 4.8 {
@@ -840,7 +845,7 @@ func arrastarDoDock(_ t: Double) {
     cursor(p, pressionado: (t > 1.22 && t < 1.37) || (t > 2.6 && t < 4.6))
     legendas([
         Passo(inicio: 0.3, fim: 3.0, numero: 1, texto: "Drag an audio file, even from the Dock"),
-        Passo(inicio: 3.0, fim: 4.7, numero: 2, texto: "The panel opens on its own"),
+        Passo(inicio: 3.0, fim: 4.7, numero: 2, texto: "Bring it near the menu bar: the panel opens"),
         Passo(inicio: 4.7, fim: 10.1, numero: 3, texto: "Drop it: the text shows up in seconds"),
     ], t)
 }
