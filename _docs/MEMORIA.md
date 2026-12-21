@@ -45,7 +45,7 @@ TEMPLATE PARA NOVAS SESSÕES (COPIE ESTE BLOCO E COLOQUE NO TOPO)
 ---
 -->
 
-## Sessão 9 — 07–08/12/2026 (Abrir ao arrastar só perto da barra de menus, v0.5.1)
+## Sessão 9 — 07–21/12/2026 (Abrir ao arrastar perto da barra, v0.5.1; Ajustes, .txt com tempo e .srt, v0.6.0)
 
 ### Objetivo
 - Pedido do owner: "o pop-up só apareça quando eu arrastar e eu estiver mais próximo do meu top bar, porque hoje qualquer coisa que eu arrasto ele já aciona".
@@ -55,6 +55,12 @@ TEMPLATE PARA NOVAS SESSÕES (COPIE ESTE BLOCO E COLOQUE NO TOPO)
 - Nada mudou no fechar: aberto pelo arraste, o painel fecha 0,5 s depois de soltar se o áudio não veio para ele nem para o ícone. O apanhador do Dock/Finder também ficou igual.
 - O site (`_site/index.html`) ainda abre o painel imitado no começo de qualquer arraste de áudio.
 - **Versão 0.5.1** (PATCH: mudança de comportamento, sem recurso novo), publicada a pedido do owner 20 dias depois da v0.5.0. O GIF do Dock agora leva o arquivo até logo abaixo do ícone (`pertoDaBarra`) antes de o painel abrir; o `gerar.sh dock` também refaz os outros GIFs a partir dos quadros antigos em cache, mas eles saíram idênticos.
+
+### Descobertas (21/12/2026)
+- **O aviso da v0.5.1 nunca chegou no Mac do owner (relato dele):** não havia TranscreveAI em Aplicativos. O que rodava era o **build Debug 0.4.1 do Xcode** (`DerivedData/…/Debug`), aberto no login porque o "Abrir ao iniciar o Mac" tinha sido ligado nele, e o Sparkle é desligado nos builds Debug (`Atualizacoes.ativo`). A release e os appcasts estavam certos. Correção: instalar o DMG da release em `/Applications`, fechar a cópia do Xcode, desregistrar as cópias do DerivedData (`lsregister -u`, `pluginkit -r` na `.appex`) e registrar a de Aplicativos (`lsregister -f -R`, `pluginkit -a`). O item de início (BTM) passou sozinho para `/Applications/TranscreveAI.app`; o Sparkle fez a primeira verificação na abertura.
+- **Ajustes no estilo do Cutline (pedido do owner, 21/12/2026):** mockup aprovado no chat (widget). `NSTabViewController` em estilo barra de ferramentas, porque o app não tem cena `Settings`. Armadilhas: com `sizingOptions = []` a vista do `NSHostingController` mede zero no `fittingSize` (janela de 88 pt); medir com `sizeThatFits`, e sem `.frame(maxHeight: .infinity)` no conteúdo (senão volta a altura proposta, 10.088 pt). Para fotografar: rodar o executável do build de teste com `--ajustes -AppleLanguages "(pt-BR)" -abaDosAjustes <aba>` e `screencapture -l` na janela; depois `pluginkit -r` e `lsregister -u` na cópia, para ela não ficar com a extensão do Finder.
+- **.txt com tempo e legendas .srt (pedido do owner, 21/12/2026):** escolhas dele: um tempo por parágrafo no .txt, .srt só no botão direito do Finder (a exportação pelo painel segue na v0.6) e legendas pelo tempo de cada palavra. O app só guardava o tempo do parágrafo (até ~300 caracteres), grande demais para legenda; agora `Segmento.palavras` leva as palavras (opcional, o histórico antigo abre igual). No Apple Speech, os tempos vêm com `attributeOptions: [.audioTimeRange]` (o preset `.transcription` não traz). Teste pelo terminal: `TRANSCREVE_SRT=1 transcrever <áudio> [parakeet|apple]`; pelo app, `--exportar srt <caminho>` com `-guardarHistorico '<false/>'` para não gravar no histórico do owner. `awk length` conta bytes, não letras: as linhas com acento pareciam passar de 42.
+- **Para não repetir:** nunca ligar "Abrir ao iniciar" num build do Xcode; antes de dizer que uma release "chega aos apps", conferir que o app do owner é o de Aplicativos (`pgrep -fl TranscreveAI`).
 
 ### Arquivos Modificados/Criados
 - `files/TranscreveAI/UI/DetectorDeArraste.swift`, `_dev/gifs/animacoes.swift`, `_dev/gifs/dock.gif`, `README.md`, `_dev/dist/notas-0.5.1.md` e `novidades-0.5.1.*.md` (novos).

@@ -5,11 +5,15 @@ public struct Segmento: Sendable, Hashable, Codable {
     public var inicio: TimeInterval
     public var fim: TimeInterval
     public var texto: String
+    /// As palavras com o tempo de cada uma, para as legendas (.srt) *(21/12/2026)*. Opcional: o histórico
+    /// gravado antes não tem, e um motor sem os tempos das palavras também não.
+    public var palavras: [Segmento]?
 
-    public init(inicio: TimeInterval, fim: TimeInterval, texto: String) {
+    public init(inicio: TimeInterval, fim: TimeInterval, texto: String, palavras: [Segmento]? = nil) {
         self.inicio = inicio
         self.fim = fim
         self.texto = texto
+        self.palavras = palavras
     }
 }
 

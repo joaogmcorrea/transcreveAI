@@ -10,6 +10,7 @@ public enum Paragrafos {
             if var atual = paragrafos.last, frase.inicio - atual.fim < 1.2, atual.texto.count < 300 {
                 atual.texto += " " + frase.texto
                 atual.fim = frase.fim
+                atual.palavras = atual.palavras.flatMap { a in frase.palavras.map { a + $0 } }
                 paragrafos[paragrafos.count - 1] = atual
             } else {
                 paragrafos.append(frase)
@@ -34,21 +35,34 @@ public enum Paragrafos {
         var atual = ""
         var inicio: TimeInterval?
         var fim: TimeInterval = 0
+        var palavras: [Segmento] = []
 
         func fechar() {
             let limpo = atual.trimmingCharacters(in: .whitespacesAndNewlines)
             if !limpo.isEmpty, let inicio {
                 // Pontuação solta numa pausa ("."): gruda na frase anterior, sem repetir o sinal.
                 if limpo.allSatisfy({ $0.isPunctuation }), var anterior = frases.last {
-                    if let ultimo = anterior.texto.last, !ultimo.isPunctuation { anterior.texto += limpo }
+                    if let ultimo = anterior.texto.last, !ultimo.isPunctuation {
+                        anterior.texto += limpo
+                        if var lista = anterior.palavras, !lista.isEmpty {
+                            lista[lista.count - 1].texto += limpo
+                            anterior.palavras = lista
+                        }
+                    }
                     anterior.fim = max(anterior.fim, fim)
                     frases[frases.count - 1] = anterior
                 } else {
-                    frases.append(Segmento(inicio: inicio, fim: fim, texto: limpo))
+                    let limpas = palavras.compactMap { palavra -> Segmento? in
+                        var p = palavra
+                        p.texto = p.texto.trimmingCharacters(in: .whitespaces)
+                        return p.texto.isEmpty ? nil : p
+                    }
+                    frases.append(Segmento(inicio: inicio, fim: fim, texto: limpo, palavras: limpas))
                 }
             }
             atual = ""
             inicio = nil
+            palavras = []
         }
 
         for token in tokens {
@@ -58,6 +72,13 @@ public enum Paragrafos {
             if inicio == nil { inicio = token.startTime }
             atual += peca
             fim = token.endTime
+            // Um token que começa com espaço abre uma palavra; os outros (resto da palavra, pontuação) vão junto.
+            if peca.hasPrefix(" ") || palavras.isEmpty {
+                palavras.append(Segmento(inicio: token.startTime, fim: token.endTime, texto: peca))
+            } else {
+                palavras[palavras.count - 1].texto += peca
+                palavras[palavras.count - 1].fim = token.endTime
+            }
             if let ultimo = atual.trimmingCharacters(in: .whitespaces).last, ".?!…".contains(ultimo) { fechar() }
         }
         fechar()

@@ -15,16 +15,22 @@ App nativo para macOS (Swift + SwiftUI) que vive na **barra de menus**. O usuár
 ### Fluxo Principal
 1. **Usuário:** arrasta um áudio para o ícone da barra de menus ou para o painel. Também pode usar "Abrir arquivo…", a seleção do Finder ou o anel de ações. Vários áudios de uma vez entram numa fila *(17/11/2026)*.
 2. **App:** decodifica o áudio (AVFoundation e, para formatos não nativos, FFmpeg) e transcreve com o modelo ativo ("Automático" = o mais rápido instalado). O progresso aparece no painel e no ícone da barra, e o texto aparece no painel enquanto o resto é transcrito (o primeiro trecho em cerca de 0,1 s) *(17/11/2026)*.
-   - **Botão direito do Finder** *(17/11/2026)*: "Transcrever com o TranscreveAI" › "Copiar o texto" ou "Exportar como .txt" (ao lado do áudio), em segundo plano, sem abrir o painel.
+   - **Botão direito do Finder** *(17/11/2026)*: "Transcrever com o TranscreveAI" › "Copiar o texto", "Exportar como .txt" (com o tempo de cada parágrafo, desde 21/12/2026) ou "Exportar como .srt" (legendas, desde 21/12/2026), ao lado do áudio, em segundo plano, sem abrir o painel.
 3. **Usuário:** clica no texto para copiar tudo (aviso "Copiado" por 2 s; o botão "Copiar tudo" saiu em 11/11/2026), clica num trecho para copiar (planejado) ou exporta `.txt` / `.md`. Com "Copiar ao terminar" ligado (padrão), o texto já vai para a área de transferência e uma notificação avisa que terminou.
 4. **Anel de ações:** segurando ⌥ Espaço em qualquer app, abre um menu radial em volta do cursor (inspirado no Actions Ring do Logi Options+) com: transcrever a seleção do Finder, abrir arquivo, copiar a última transcrição, colar no app atual, exportar `.md` e exportar `.txt`. Soltar um áudio no centro do anel também transcreve.
 5. **Ciclo de Vida:** as transcrições ficam num histórico local ("Recentes" no painel). Nada é enviado para a nuvem. Política de retenção do histórico a definir.
 
 ---
 
-## Status Atual (08/12/2026)
+## Status Atual (21/12/2026)
 
 > **Agentes de IA:** Atualizem esta seção a cada nova fase completada, versão lançada ou marco importante atingido. Adicionem a nova fase no topo e movam as anteriores para baixo.
+
+### Fase: v0.6.0 — Ajustes novos, .txt com tempo e legendas .srt (21/12/2026)
+- **Ajustes no estilo do Cutline** *(pedido do owner, mockup aprovado no chat)*: abas Geral, Transcrição e Histórico, rótulos com dois-pontos à direita e notas curtas. Conferido em fotos de uma cópia de teste nos três idiomas; **sem teste à mão**.
+- **.txt com tempo e .srt** *(pedido do owner)*: o .txt do Finder começa cada parágrafo com "[00:01:23]"; "Exportar como .srt" no botão direito, com legendas pelo tempo de cada palavra (2 linhas de até 42 caracteres, 1 a ~6 s). Testado com os áudios de teste nos dois motores e pelo app; **sem teste à mão pelo Finder**.
+- **Número 0.6.0** *(escolha do owner)*: os marcos seguintes andaram uma casa (trecho clicável e exportação no painel na v0.7, Whisper na v0.8, notificação na v0.9, anel na v0.10).
+- **Release publicada no GitHub** (v0.6.0, 21/12/2026). O app do owner agora é o de Aplicativos (antes rodava a cópia do Xcode, sem Sparkle; ver MEMORIA, Sessão 9).
 
 ### Fase: v0.5.1 — Abrir ao arrastar só perto da barra de menus (08/12/2026)
 - **Pedido do owner** *(07/12/2026)*: o painel abria em qualquer arraste de áudio. Agora só abre quando o áudio chega a 120 pt do alto da tela (receita do Moodbox). README e GIF do Dock atualizados. **Sem teste à mão.**
@@ -73,10 +79,10 @@ App nativo para macOS (Swift + SwiftUI) que vive na **barra de menus**. O usuár
 ### Pendências para Futuro (Roadmap Curto)
 - [x] Benchmark de motores em pt-BR (concluído na v0.2.0, 10/11/2026).
 - [x] Criar o projeto Xcode (app de menu bar, macOS 26+), com atualizações pelo Sparkle (v0.3.0, 10/11/2026).
-- [ ] Criar o certificado de assinatura "TranscreveAI" no Acesso às Chaves antes do anel (v0.9; era v0.8 até 18/11/2026), para o macOS não pedir de novo a permissão de Acessibilidade a cada versão.
+- [ ] Criar o certificado de assinatura "TranscreveAI" no Acesso às Chaves antes do anel (v0.10; era v0.9 até 21/12/2026 e v0.8 até 18/11/2026), para o macOS não pedir de novo a permissão de Acessibilidade a cada versão.
 - [x] Pipeline de áudio: AVFoundation + FFmpeg embutido (v0.4.0, 10/11/2026).
-- [ ] Painel: transcrição clicável e exportação `.txt` / `.md` (v0.6; era v0.5 até 18/11/2026). Área de arrastar, progresso e prévia ao vivo prontos na v0.4.0 *(10/11/2026)*. Texto ao vivo com o Parakeet e `.txt` pelo botão direito do Finder *(17/11/2026)*.
-- [ ] Notificação ao terminar (v0.8; era v0.7 até 18/11/2026). Progresso no ícone, som e "Copiar ao terminar" prontos na v0.4.0 *(10/11/2026)*.
+- [ ] Painel: transcrição clicável e exportação `.txt` / `.md` / `.srt` (v0.7; era v0.6 até 21/12/2026 e v0.5 até 18/11/2026). Área de arrastar, progresso e prévia ao vivo prontos na v0.4.0 *(10/11/2026)*. Texto ao vivo com o Parakeet e `.txt` pelo botão direito do Finder *(17/11/2026)*.
+- [ ] Notificação ao terminar (v0.9; era v0.8 até 21/12/2026 e v0.7 até 18/11/2026). Progresso no ícone, som e "Copiar ao terminar" prontos na v0.4.0 *(10/11/2026)*.
 - [ ] Anel de ações com atalho global ⌥ Espaço.
 - [ ] Repetir o benchmark com áudio longo (30 min ou mais) e transcrição de referência antes da v1.0.
 
@@ -169,8 +175,8 @@ TranscreveAI/
         ├── App/           # Entrada do app, estado e atualizações (Sparkle)
         ├── UI/            # Ícone da barra, painel, Ajustes; depois transcrição e anel
         ├── Audio/         # Formatos aceitos (a conversão fica no pacote TranscreveMotores)
-        ├── Transcription/ # WhisperKit e benchmark local do Automático (v0.7); os motores atuais estão no pacote
-        ├── Export/        # Geração de .txt (17/11/2026) e .md (v0.6)
+        ├── Transcription/ # WhisperKit e benchmark local do Automático (v0.8); os motores atuais estão no pacote
+        ├── Export/        # .txt com tempo e .srt (21/12/2026); .md (v0.7)
         └── Storage/       # Preferências e histórico (10/11/2026)
 ```
 

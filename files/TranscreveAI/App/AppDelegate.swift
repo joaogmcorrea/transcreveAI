@@ -34,7 +34,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: Botão direito do Finder
 
-    /// `transcreveai://copiar?arquivo=<caminho>&arquivo=…` ou `transcreveai://exportar?…`: transcreve em segundo
+    /// `transcreveai://copiar?arquivo=<caminho>&arquivo=…` ou `transcreveai://exportar?…` (.txt) ou `transcreveai://legendas?…` (.srt): transcreve em segundo
     /// plano, sem abrir o painel; o ícone da barra mostra o progresso e o ✓.
     @objc private func receberEndereco(_ evento: NSAppleEventDescriptor, resposta: NSAppleEventDescriptor) {
         guard let texto = evento.paramDescriptor(forKeyword: keyDirectObject)?.stringValue,
@@ -49,6 +49,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         switch endereco.host {
         case "copiar": destino = .copiar
         case "exportar": destino = .exportarTxt
+        case "legendas": destino = .exportarSrt
         default: return
         }
         let arquivos = (endereco.queryItems ?? [])
@@ -71,6 +72,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Para testes: `--abrir-painel` abre o painel, `--arquivo <caminho>` já entrega um áudio a ele e
     /// `--menu-icone` abre o menu do botão direito, `--ajustes` abre os Ajustes e `--historico`, a lista do histórico.
+    /// `--exportar txt|srt <caminho>` faz o que o "Exportar como" do Finder faz, sem a extensão.
     private func abrirPorArgumentos(_ barra: BarraDeMenus) {
         let argumentos = CommandLine.arguments
         if argumentos.contains("--historico") {
@@ -80,6 +82,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { barra.abrirAjustes() }
         } else if argumentos.contains("--menu-icone") {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { barra.mostrarMenuDoIcone() }
+        } else if let i = argumentos.firstIndex(of: "--exportar"), i + 2 < argumentos.count {
+            let destino: EstadoApp.Destino = argumentos[i + 1] == "srt" ? .exportarSrt : .exportarTxt
+            let caminhos = argumentos[(i + 2)...].map { URL(fileURLWithPath: $0) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [estado] in
+                estado.receber(caminhos, destino: destino)
+            }
         } else if let i = argumentos.firstIndex(of: "--arquivo-fundo"), i + 1 < argumentos.count {
             // Transcreve com o painel fechado (para ver o progresso no ícone).
             let caminho = argumentos[i + 1]

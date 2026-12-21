@@ -26,7 +26,7 @@ There are five ways to hand it an audio file:
 - **Drop it right on the menu bar icon.**
 - **Drag an audio file toward the menu bar** from Finder, the Desktop or a Dock stack. The panel opens by itself once the file gets near the top of the screen, and closes again if you drop the file somewhere else.
 - **Open With › TranscreveAI** in Finder.
-- **Right-click** audio or video files in Finder › **Transcribe with TranscreveAI** › **Copy text** or **Export as .txt**. It runs in the background without opening the panel: the menu bar icon shows the progress and a check mark, and the `.txt` lands next to the audio file.
+- **Right-click** audio or video files in Finder › **Transcribe with TranscreveAI** › **Copy text**, **Export as .txt** or **Export as .srt**. It runs in the background without opening the panel: the menu bar icon shows the progress and a check mark, and the file lands next to the audio file. The `.txt` starts each paragraph with its time (`[00:01:23]`); the `.srt` is ready-to-use subtitles, timed word by word, with up to two lines of 42 characters each.
 
 The text shows up while the rest is still being transcribed (the first paragraph in about 0.1 s), so you can start reading right away. Drop or pick several files and they're transcribed one after another.
 
@@ -42,7 +42,7 @@ Right-click the icon for Check for Updates, Settings, Open at Login and Quit. Pr
 
 - **On-device transcription:** nothing goes to the cloud.
 - **Text as it's transcribed**, in paragraphs, each with its timestamp. Click the text to copy all of it (or, while it's still working, what's ready so far); a "Copied" toast confirms it.
-- **Finder right-click menu:** copy the text or export a `.txt` without opening the panel. The extension turns itself on the first time you open the app; you can switch it in Settings › General.
+- **Finder right-click menu:** copy the text, or export a `.txt` with timestamps or `.srt` subtitles, without opening the panel. The extension turns itself on the first time you open the app; you can switch it in Settings › General.
 - **Queue:** several files at once are transcribed one after another. With **Copy text**, all of them go to the clipboard together, each under its file name.
 - **History** with search: reopen, copy or delete past transcriptions (a trash button shows on hover). By default, history is erased when you shut down or restart the Mac. You can change that in Settings › History.
 - **Model and language** pickers at the bottom of the panel and in Settings. Languages: Auto, Portuguese, English and Spanish.
@@ -127,10 +127,10 @@ open files/TranscreveAI.xcodeproj
 
 ## What's next
 
-- **v0.6:** click a passage to copy it, and export to `.txt` / `.md` from the panel.
-- **v0.7:** Whisper Large v3 Turbo.
-- **v0.8:** a notification when a transcription finishes.
-- **v0.9:** an action ring on the ⌥ Space shortcut.
+- **v0.7:** click a passage to copy it, and export to `.txt` / `.md` / `.srt` from the panel.
+- **v0.8:** Whisper Large v3 Turbo.
+- **v0.9:** a notification when a transcription finishes.
+- **v0.10:** an action ring on the ⌥ Space shortcut.
 - **v1.0:** polish and tests with long recordings.
 
 The full roadmap is in [`_docs/ROADMAP.md`](_docs/ROADMAP.md), and the changes in each version are in [`_docs/CHANGELOG.md`](_docs/CHANGELOG.md) (both in Portuguese).

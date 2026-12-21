@@ -267,16 +267,7 @@ final class BarraDeMenus: NSObject, NSWindowDelegate, NSDraggingDestination {
     func abrirAjustes() {
         fecharPainel()
         if janelaAjustes == nil {
-            // Tamanho fixo: deixar a janela seguir o Form agrupado criava um ciclo de layout que derrubava o app.
-            let controlador = NSHostingController(rootView: AjustesView(historico: .compartilhado))
-            controlador.sizingOptions = []
-            let janela = NSWindow(contentViewController: controlador)
-            janela.title = String(localized: "Ajustes do TranscreveAI")
-            janela.styleMask = [.titled, .closable]
-            janela.setContentSize(AjustesView.tamanho)
-            janela.isReleasedWhenClosed = false
-            janela.center()
-            janelaAjustes = janela
+            janelaAjustes = JanelaDeAjustes.criar(historico: .compartilhado)
         }
         NSApp.activate()
         janelaAjustes?.makeKeyAndOrderFront(nil)

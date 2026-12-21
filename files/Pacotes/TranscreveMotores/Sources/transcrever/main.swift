@@ -56,8 +56,13 @@ do {
         for f in frases { print(String(format: "  %.2f–%.2f  %@", f.inicio, f.fim, f.texto)) }
         print()
     }
-    for paragrafo in Paragrafos.agrupar(frases) {
-        print("[\(relogio(paragrafo.inicio))] \(paragrafo.texto)")
+    // TRANSCREVE_SRT=1: as legendas, como o "Exportar como .srt" do Finder grava.
+    if ProcessInfo.processInfo.environment["TRANSCREVE_SRT"] != nil {
+        print(Legendas.srt(Paragrafos.agrupar(frases)))
+    } else {
+        for paragrafo in Paragrafos.agrupar(frases) {
+            print("[\(relogio(paragrafo.inicio))] \(paragrafo.texto)")
+        }
     }
     let primeiro = primeiroTexto.withLock { $0 }.map { String(format: " · primeiro texto em %.2f s", $0.timeIntervalSince(inicio)) } ?? ""
     print(String(format: "\n%@ · áudio %.0f s · transcrito em %.2f s (%.0f× tempo real) · %d frases%@",

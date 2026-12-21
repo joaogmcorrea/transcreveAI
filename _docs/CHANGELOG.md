@@ -28,6 +28,18 @@
 
 ---
 
+## [0.6.0] - 21/12/2026
+
+### Adicionado
+- "Exportar como .srt" no botão direito do Finder (pedido do owner, 21/12/2026): legendas prontas, montadas pelo tempo de cada palavra (os dois motores passaram a entregar esses tempos), com até 2 linhas de 42 caracteres e de 1 a cerca de 6 s cada, quebrando nas pausas e na pontuação. Testado com os áudios de teste nos dois motores e pelo app (argumento `--exportar`); sem teste à mão pelo Finder.
+
+### Alterado
+- O `.txt` exportado pelo Finder começa cada parágrafo com o tempo, como "[00:01:23] texto" (pedido do owner, 21/12/2026). "Copiar o texto" continua sem tempos.
+- Janela de Ajustes refeita no desenho dos Ajustes do Cutline (pedido do owner, 21/12/2026; mockup aprovado no chat): abas com ícone no topo (Geral, Transcrição, Histórico), rótulos com dois-pontos à direita, caixas de seleção e uma nota curta embaixo do que precisa de explicação. Atualizações ficaram no fim de Geral. A janela muda de altura conforme a aba e lembra a última aberta. Textos novos em português, inglês e espanhol. Conferida em fotos das três abas (e de Geral em inglês e espanhol); sem teste à mão.
+- Número da versão: 0.6.0 (escolha do owner); os marcos seguintes do ROADMAP andaram uma casa (trecho clicável e exportação no painel na v0.7, Whisper na v0.8, notificação na v0.9, anel na v0.10).
+
+---
+
 ## [0.5.1] - 08/12/2026
 
 ### Alterado

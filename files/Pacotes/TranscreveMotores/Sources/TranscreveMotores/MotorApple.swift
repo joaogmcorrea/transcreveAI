@@ -14,7 +14,11 @@ public enum MotorApple {
             throw ErroDeTranscricao.idiomaIndisponivel(pedido.identifier)
         }
 
-        let transcritor = SpeechTranscriber(locale: locale, preset: .transcription)
+        // O preset de transcrição, mais o tempo de cada trecho do texto (as palavras das legendas .srt).
+        let base = SpeechTranscriber.Preset.transcription
+        let transcritor = SpeechTranscriber(
+            locale: locale, transcriptionOptions: base.transcriptionOptions, reportingOptions: base.reportingOptions,
+            attributeOptions: base.attributeOptions.union([.audioTimeRange]))
         if let instalacao = try await AssetInventory.assetInstallationRequest(supporting: [transcritor]) {
             progresso(Progresso(etapa: .preparandoModelo))
             try await instalacao.downloadAndInstall()
@@ -50,10 +54,33 @@ public enum MotorApple {
                 texto = String(texto.drop { $0.isPunctuation || $0 == " " })
             }
             guard !texto.isEmpty else { continue }
-            let frase = Segmento(inicio: resultado.range.start.seconds, fim: resultado.range.end.seconds, texto: texto)
+            let frase = Segmento(
+                inicio: resultado.range.start.seconds, fim: resultado.range.end.seconds, texto: texto,
+                palavras: palavras(de: resultado.text))
             frases.append(frase)
             progresso(Progresso(etapa: .transcrevendo(min(1, frase.fim / max(duracao, 0.1))), previa: frases))
         }
         return frases
+    }
+
+    /// As palavras do resultado: cada trecho com tempo (`audioTimeRange`) é uma palavra ou um pedaço dela; um trecho
+    /// sem espaço na frente gruda na palavra anterior. Pontuação solta no começo fica de fora (foi para a frase de antes).
+    private static func palavras(de texto: AttributedString) -> [Segmento]? {
+        var palavras: [Segmento] = []
+        for trecho in texto.runs {
+            guard let tempo = trecho.audioTimeRange else { continue }
+            let pedaco = String(texto[trecho.range].characters)
+            let limpo = pedaco.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !limpo.isEmpty else { continue }
+            let abre = pedaco.first?.isWhitespace == true || palavras.isEmpty
+            if abre {
+                if palavras.isEmpty, limpo.allSatisfy(\.isPunctuation) { continue }
+                palavras.append(Segmento(inicio: tempo.start.seconds, fim: tempo.end.seconds, texto: limpo))
+            } else {
+                palavras[palavras.count - 1].texto += limpo
+                palavras[palavras.count - 1].fim = tempo.end.seconds
+            }
+        }
+        return palavras.isEmpty ? nil : palavras
     }
 }

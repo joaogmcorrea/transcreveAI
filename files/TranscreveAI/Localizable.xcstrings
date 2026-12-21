@@ -23,6 +23,28 @@
         }
       }
     },
+    "%lld legendas .srt salvas ao lado dos áudios." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld .srt subtitle files saved next to the audio files."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld subtítulos .srt guardados junto a los audios."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld legendas .srt salvas ao lado dos áudios."
+          }
+        }
+      }
+    },
     "%lld transcrições" : {
       "localizations" : {
         "en" : {
@@ -199,24 +221,24 @@
         }
       }
     },
-    "Abrir o painel ao arrastar um áudio" : {
+    "Abrir o painel quando um áudio chega perto da barra de menus" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open the panel when dragging an audio file"
+            "value" : "Open the panel when an audio file gets near the menu bar"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir el panel al arrastrar un audio"
+            "value" : "Abrir el panel cuando un audio llega cerca de la barra de menús"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir o painel ao arrastar um áudio"
+            "value" : "Abrir o painel quando um áudio chega perto da barra de menus"
           }
         }
       }
@@ -239,28 +261,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustes do Sistema…"
-          }
-        }
-      }
-    },
-    "Ajustes do TranscreveAI" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TranscreveAI Settings"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajustes de TranscreveAI"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajustes do TranscreveAI"
           }
         }
       }
@@ -305,6 +305,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alternativa de qualidade · em breve"
+          }
+        }
+      }
+    },
+    "Ao terminar:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When done:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al terminar:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ao terminar:"
           }
         }
       }
@@ -441,6 +463,50 @@
         }
       }
     },
+    "Apple Speech:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Speech:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Speech:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Speech:"
+          }
+        }
+      }
+    },
+    "Arrastar:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dragging:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrastrar:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrastar:"
+          }
+        }
+      }
+    },
     "Arraste um áudio aqui" : {
       "localizations" : {
         "en" : {
@@ -503,6 +569,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atualizações"
+          }
+        }
+      }
+    },
+    "Atualizações:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizaciones:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizações:"
           }
         }
       }
@@ -881,28 +969,6 @@
         }
       }
     },
-    "Copiar o texto ao terminar" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy the text when done"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiar el texto al terminar"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiar o texto ao terminar"
-          }
-        }
-      }
-    },
     "Desligado" : {
       "localizations" : {
         "en" : {
@@ -991,6 +1057,28 @@
         }
       }
     },
+    "Finder:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder:"
+          }
+        }
+      }
+    },
     "Geral" : {
       "localizations" : {
         "en" : {
@@ -1009,6 +1097,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geral"
+          }
+        }
+      }
+    },
+    "Guarda as %lld mais recentes. Os áudios originais nunca são tocados." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keeps the %lld most recent. The original audio files are never touched."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda las %lld más recientes. Los audios originales nunca se tocan."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda as %lld mais recentes. Os áudios originais nunca são tocados."
+          }
+        }
+      }
+    },
+    "Guardadas:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardadas:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardadas:"
           }
         }
       }
@@ -1101,6 +1233,28 @@
         }
       }
     },
+    "Histórico:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "History:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historial:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Histórico:"
+          }
+        }
+      }
+    },
     "Hoje, %@" : {
       "localizations" : {
         "en" : {
@@ -1141,6 +1295,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Idioma do áudio"
+          }
+        }
+      }
+    },
+    "Idioma do áudio:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio language:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma del audio:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma do áudio:"
+          }
+        }
+      }
+    },
+    "Início:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startup:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicio:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Início:"
           }
         }
       }
@@ -1277,28 +1475,6 @@
         }
       }
     },
-    "Modelo" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Model"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modelo"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modelo"
-          }
-        }
-      }
-    },
     "Modelo de transcrição: %@" : {
       "localizations" : {
         "en" : {
@@ -1317,6 +1493,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modelo de transcrição: %@"
+          }
+        }
+      }
+    },
+    "Modelo:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelo:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelo:"
           }
         }
       }
@@ -1695,6 +1893,28 @@
         }
       }
     },
+    "Parakeet v3:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parakeet v3:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parakeet v3:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parakeet v3:"
+          }
+        }
+      }
+    },
     "Pode fechar o painel: o progresso fica no ícone da barra." : {
       "localizations" : {
         "en" : {
@@ -1893,6 +2113,28 @@
         }
       }
     },
+    "Solte no painel ou direto no ícone da barra. Se soltar em outro lugar, o painel fecha sozinho." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop it on the panel or right on the menu bar icon. If you drop it somewhere else, the panel closes by itself."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suéltalo en el panel o directamente en el icono de la barra. Si lo sueltas en otro lugar, el panel se cierra solo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solte no painel ou direto no ícone da barra. Se soltar em outro lugar, o painel fecha sozinho."
+          }
+        }
+      }
+    },
     "Solte para transcrever" : {
       "localizations" : {
         "en" : {
@@ -1959,24 +2201,24 @@
         }
       }
     },
-    "Tocar um som ao terminar" : {
+    "Tocar um som" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Play a sound when done"
+            "value" : "Play a sound"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reproducir un sonido al terminar"
+            "value" : "Reproducir un sonido"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tocar um som ao terminar"
+            "value" : "Tocar um som"
           }
         }
       }
@@ -2179,6 +2421,28 @@
         }
       }
     },
+    "Tudo é transcrito neste Mac; nada sai da máquina." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything is transcribed on this Mac; nothing leaves it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo se transcribe en este Mac; nada sale de él."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tudo é transcrito neste Mac; nada sai da máquina."
+          }
+        }
+      }
+    },
     "Usa sempre o mais rápido instalado. Hoje: Parakeet v3." : {
       "localizations" : {
         "en" : {
@@ -2329,6 +2593,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "transcrito em %@"
+          }
+        }
+      }
+    },
+    "“Transcrever com o TranscreveAI” no botão direito de áudios e vídeos: copia o texto ou exporta um .txt ou legendas .srt, sem abrir o painel." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Transcribe with TranscreveAI” when you right-click audio and video files: copies the text or exports a .txt or .srt subtitles, without opening the panel."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Transcribir con TranscreveAI” en el clic derecho de audios y videos: copia el texto o exporta un .txt o subtítulos .srt, sin abrir el panel."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Transcrever com o TranscreveAI” no botão direito de áudios e vídeos: copia o texto ou exporta um .txt ou legendas .srt, sem abrir o painel."
           }
         }
       }

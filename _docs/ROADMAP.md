@@ -27,21 +27,29 @@
 - [x] Teste à mão do owner: o item do botão direito aparece e funciona (18/11/2026).
 - [ ] Ainda sem teste à mão: dentro do Dropbox e com vários arquivos.
 
-## v0.6.0 — Resultado e exportação
+## v0.6.0 — Ajustes novos, .txt com tempo e legendas .srt (pedido do owner, 21/12/2026)
+*(O número 0.6.0 foi escolha do owner; os marcos de baixo andaram uma casa.)*
+- [x] Janela de Ajustes no desenho dos Ajustes do Cutline (abas Geral, Transcrição, Histórico).
+- [x] `.txt` do Finder com o tempo de cada parágrafo.
+- [x] "Exportar como .srt" no Finder, com legendas pelo tempo de cada palavra.
+- [x] O painel só abre ao arrastar quando o áudio chega perto da barra de menus (lançado na v0.5.1).
+- [ ] Ainda sem teste à mão: a janela de Ajustes nova e o .srt pelo Finder.
+
+## v0.7.0 — Resultado e exportação
 - [ ] Lista de trechos clicável (copia o trecho). ~~"Copiar tudo"~~ feito na v0.4; *(11/11/2026)* o botão saiu: clicar no texto copia tudo, com o aviso "Copiado" por 2 s (lançado na v0.4.1, 14/11/2026, junto com o app em inglês, português e espanhol e o site).
 - [ ] Exportar `.txt` e `.md` (⌘E / ⇧⌘E). *(17/11/2026: o `.txt` já sai pelo botão direito do Finder, `Export/Exportacao.swift`; falta no painel e o `.md`.)*
 - [x] Histórico local e lista de recentes no painel (adiantado na v0.4, pedido do owner), com busca e Ajustes para guardar ou limpar.
 
-## v0.7.0 — Modelos e modo Automático
+## v0.8.0 — Modelos e modo Automático
 - [ ] Seletor de modelo e de idioma.
 - [ ] Download do Whisper Large v3 Turbo (WhisperKit) sob demanda, uma única vez.
 - [ ] Benchmark local e modo "Automático" (mais rápido instalado) como padrão.
 
-## v0.8.0 — Fluxo sem abrir o painel
+## v0.9.0 — Fluxo sem abrir o painel
 - [ ] Notificação ao terminar. ~~"Copiar ao terminar" (ligado por padrão)~~ feito na v0.4.
 - [x] Menu "…": Copiar ao terminar, Abrir ao iniciar o Mac, Ajustes, Sair (v0.3; Som ao terminar e Abrir ao arrastar na v0.4).
 
-## v0.9.0 — Anel de ações
+## v0.10.0 — Anel de ações
 - [ ] Atalho global ⌥ Espaço (segurar e soltar), com pedido de permissão de Acessibilidade.
 - [ ] Ações: transcrever seleção do Finder, abrir arquivo, copiar última, colar no app, exportar `.md`, exportar `.txt`. Soltar um áudio no centro do anel transcreve.
 

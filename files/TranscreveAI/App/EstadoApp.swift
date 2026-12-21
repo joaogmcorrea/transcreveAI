@@ -34,9 +34,9 @@ final class EstadoApp {
     }
 
     /// O que fazer com o texto: mostrar no painel (arrastar, abrir, "Abrir com") ou, pelo botão direito do
-    /// Finder, copiar ou salvar um .txt ao lado do áudio, sem abrir o painel.
+    /// Finder, copiar ou salvar um .txt (com o tempo de cada parágrafo) ou um .srt ao lado do áudio, sem abrir o painel.
     enum Destino: String, Equatable {
-        case painel, copiar, exportarTxt
+        case painel, copiar, exportarTxt, exportarSrt
     }
 
     struct Pedido: Equatable {
@@ -327,10 +327,11 @@ final class EstadoApp {
                     .joined(separator: "\n\n\n"))
             }
             return true
-        case .exportarTxt:
+        case .exportarTxt, .exportarSrt:
             guard !paragrafos.isEmpty else { return false }
             do {
-                exportadosNaLeva.append(try Exportacao.txt(paragrafos, ao: pedido.arquivo.url))
+                let formato: Exportacao.Formato = pedido.destino == .exportarSrt ? .srt : .txt
+                exportadosNaLeva.append(try Exportacao.salvar(paragrafos, como: formato, ao: pedido.arquivo.url))
             } catch {
                 falhasNaLeva.append(pedido.arquivo.nome)
             }
@@ -347,7 +348,11 @@ final class EstadoApp {
         if exportadosNaLeva.count == 1, let unico = exportadosNaLeva.first {
             partes.append(String(localized: "Salvo como \(unico.lastPathComponent), ao lado do áudio."))
         } else if exportadosNaLeva.count > 1 {
-            partes.append(String(localized: "\(exportadosNaLeva.count) arquivos .txt salvos ao lado dos áudios."))
+            if exportadosNaLeva.allSatisfy({ $0.pathExtension == "srt" }) {
+                partes.append(String(localized: "\(exportadosNaLeva.count) legendas .srt salvas ao lado dos áudios."))
+            } else {
+                partes.append(String(localized: "\(exportadosNaLeva.count) arquivos .txt salvos ao lado dos áudios."))
+            }
         }
         if !falhasNaLeva.isEmpty {
             partes.append(String(localized: "Não consegui transcrever: \(falhasNaLeva.joined(separator: ", "))."))

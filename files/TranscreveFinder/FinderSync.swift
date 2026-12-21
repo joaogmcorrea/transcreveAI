@@ -3,8 +3,8 @@ import FinderSync
 import UniformTypeIdentifiers
 
 /// O botão direito do Finder (pedido do owner, 17/11/2026, como o PowerClick): "Transcrever com o TranscreveAI" ›
-/// "Copiar o texto" ou "Exportar como .txt", nos áudios e vídeos selecionados. A extensão só monta o menu e passa os
-/// arquivos ao app pelo endereço `transcreveai://copiar?arquivo=…` (ou `exportar`); quem transcreve é o app, em
+/// "Copiar o texto", "Exportar como .txt" ou "Exportar como .srt" (legendas, 21/12/2026), nos áudios e vídeos
+/// selecionados. A extensão só monta o menu e passa os arquivos ao app pelo endereço `transcreveai://copiar?arquivo=…` (ou `exportar`, `legendas`); quem transcreve é o app, em
 /// segundo plano, sem abrir o painel. A Apple exige sandbox nas extensões: daqui não dá para ler os áudios, só os
 /// caminhos que o Finder entrega.
 ///
@@ -41,6 +41,8 @@ final class FinderSync: FIFinderSync {
         opcoes.addItem(withTitle: String(localized: "Copiar o texto"), action: #selector(copiar(_:)), keyEquivalent: "")
         opcoes.addItem(
             withTitle: String(localized: "Exportar como .txt"), action: #selector(exportar(_:)), keyEquivalent: "")
+        opcoes.addItem(
+            withTitle: String(localized: "Exportar como .srt"), action: #selector(legendas(_:)), keyEquivalent: "")
         let item = NSMenuItem(title: String(localized: "Transcrever com o TranscreveAI"), action: nil, keyEquivalent: "")
         item.image = NSImage(systemSymbolName: "waveform", accessibilityDescription: nil)
         item.submenu = opcoes
@@ -52,6 +54,8 @@ final class FinderSync: FIFinderSync {
     @IBAction func copiar(_ sender: AnyObject?) { pedir("copiar") }
 
     @IBAction func exportar(_ sender: AnyObject?) { pedir("exportar") }
+
+    @IBAction func legendas(_ sender: AnyObject?) { pedir("legendas") }
 
     private func pedir(_ acao: String) {
         let audios = audiosSelecionados()
